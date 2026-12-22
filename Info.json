@@ -1,0 +1,11 @@
+{
+  "Id": "ADOFAI.BpmDisplay",
+  "DisplayName": "BPM 显示（方块 / 实际）",
+  "Author": "Local",
+  "Version": "1.0.0",
+  "ManagerVersion": "0.23.0",
+  "AssemblyName": "BpmDisplay.dll",
+  "EntryMethod": "BpmDisplay.Main.Load",
+  "GameVersion": "0.1.0",
+  "HomePage": ""
+}
