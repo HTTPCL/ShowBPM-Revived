@@ -50,6 +50,12 @@ dotnet build -c Release -p:GameDir="你的游戏路径"
 - 原作者 / Original author: **NoBrain0917**（[ShowBPM](https://github.com/FLOWERs-Modding/ADOFAI_ShowBPM)）
 - 翻新与维护 / Revived & maintained by: **HTTPCL**
 
+## AI 使用声明 / AI Usage Disclosure
+
+本项目在开发过程中使用了 AI 编程助手（TraeCode）辅助生成与修改部分代码、文档及打包流程；所有内容均由维护者 HTTPCL 审核、测试并负责发布。
+
+Parts of the code, documentation and packaging workflow in this project were developed with the assistance of an AI coding assistant (TraeCode). All content is reviewed, tested and maintained by HTTPCL.
+
 ## License
 
 [MIT](LICENSE)
