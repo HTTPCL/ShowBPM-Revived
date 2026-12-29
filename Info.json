@@ -1,7 +1,7 @@
 {
   "Id": "ADOFAI.BpmDisplay",
   "DisplayName": "ShowBPM Revived",
-  "Author": "HTTPCL",
+  "Author": "NoBrain0917, HTTPCL",
   "Version": "0.2.0",
   "ManagerVersion": "0.23.0",
   "AssemblyName": "BpmDisplay.dll",
