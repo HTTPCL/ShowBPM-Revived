@@ -15,6 +15,7 @@ namespace BpmDisplay
         private const float ReferenceHeight = 1080f;
 
         private Text _text;
+        private UIGradientEffect _gradient;
         private Shadow _shadow;
         private RectTransform _textRect;
         private Font _fallbackFont;
@@ -23,7 +24,10 @@ namespace BpmDisplay
         private int _appliedFontSize = -1;
         private bool _appliedBold;
         private bool _appliedShadow;
-        private Color _appliedColor = new Color(-1f, -1f, -1f, -1f);
+        private Color _appliedColor1 = new Color(-1f, -1f, -1f, -1f);
+        private Color _appliedColor2 = new Color(-1f, -1f, -1f, -1f);
+        private bool _appliedUseGradient;
+        private bool _appliedGradientVertical;
         private float _appliedPosX = float.NaN;
         private float _appliedPosY = float.NaN;
         private TextAlignMode _appliedAlign = (TextAlignMode)(-1);
@@ -55,6 +59,13 @@ namespace BpmDisplay
             _text.verticalOverflow = VerticalWrapMode.Overflow;
             _text.raycastTarget = false;
             _text.supportRichText = false;
+            _text.color = Color.white;
+
+            // 渐变效果必须先于 Shadow 添加，保证阴影保持黑色而不被渐变染色
+            _gradient = textGo.AddComponent<UIGradientEffect>();
+            _gradient.Color1 = Color.white;
+            _gradient.Color2 = Color.white;
+            _gradient.UseGradient = false;
 
             _shadow = textGo.AddComponent<Shadow>();
             _shadow.effectColor = new Color(0f, 0f, 0f, 0.55f);
@@ -209,7 +220,7 @@ namespace BpmDisplay
             var sb = new StringBuilder();
             if (settings.ShowTileBpm)
             {
-                sb.Append("方块 BPM：").Append(FormatBpm(tileBpm, settings.Decimals));
+                sb.Append(FormatLine(settings.TileTextTemplate, tileBpm, settings.Decimals));
             }
             if (settings.ShowActualBpm)
             {
@@ -217,9 +228,23 @@ namespace BpmDisplay
                 {
                     sb.Append('\n');
                 }
-                sb.Append("实际 BPM：").Append(FormatBpm(actualBpm, settings.Decimals));
+                sb.Append(FormatLine(settings.ActualTextTemplate, actualBpm, settings.Decimals));
             }
             return sb.ToString();
+        }
+
+        private static string FormatLine(string template, double value, int decimals)
+        {
+            string number = FormatBpm(value, decimals);
+            if (string.IsNullOrEmpty(template))
+            {
+                return number;
+            }
+            if (template.IndexOf("{value}", StringComparison.Ordinal) >= 0)
+            {
+                return template.Replace("{value}", number);
+            }
+            return template + number;
         }
 
         private static string FormatBpm(double value, int decimals)
@@ -309,17 +334,76 @@ namespace BpmDisplay
                 _textDirty = true;
             }
 
-            if (_appliedColor != settings.TextColor)
-            {
-                _appliedColor = settings.TextColor;
-                _text.color = settings.TextColor;
-            }
+            ApplyColor(settings);
 
             if (_appliedShadow != settings.UseShadow)
             {
                 _appliedShadow = settings.UseShadow;
                 _shadow.enabled = settings.UseShadow;
             }
+        }
+
+        private void ApplyColor(Settings settings)
+        {
+            Color primary = settings.TextColor;
+            Color secondary = settings.SecondaryColor;
+
+            ColorDisplayMode mode = settings.ColorMode;
+            bool useGradient = mode == ColorDisplayMode.双色渐变 || mode == ColorDisplayMode.双色渐变加渐进变色;
+            bool animated = mode == ColorDisplayMode.渐进变色 || mode == ColorDisplayMode.双色渐变加渐进变色;
+
+            if (animated)
+            {
+                float speed = Mathf.Clamp(settings.ColorCycleSpeed, 0f, 10f);
+                float offset = Mathf.Repeat(Time.unscaledTime * speed, 1f);
+                primary = ShiftHue(primary, offset);
+                if (useGradient)
+                {
+                    secondary = ShiftHue(secondary, offset);
+                }
+            }
+
+            if (!useGradient)
+            {
+                secondary = primary;
+            }
+
+            bool vertical = settings.GradientDirection == GradientDirectionMode.垂直从上到下;
+            if (_appliedUseGradient == useGradient &&
+                _appliedGradientVertical == vertical &&
+                _appliedColor1 == primary &&
+                _appliedColor2 == secondary)
+            {
+                return;
+            }
+
+            _appliedUseGradient = useGradient;
+            _appliedGradientVertical = vertical;
+            _appliedColor1 = primary;
+            _appliedColor2 = secondary;
+
+            if (_gradient != null)
+            {
+                _gradient.Color1 = primary;
+                _gradient.Color2 = secondary;
+                _gradient.UseGradient = useGradient;
+                _gradient.Vertical = vertical;
+                _text.SetVerticesDirty();
+            }
+        }
+
+        private static Color ShiftHue(Color color, float offset)
+        {
+            Color.RGBToHSV(color, out float h, out float s, out float v);
+            h = Mathf.Repeat(h + offset, 1f);
+            // 白色/灰色没有色相，这里给一个较高的饱和度，保证「渐进变色」模式下能看到彩虹循环
+            if (s < 0.05f)
+            {
+                s = 0.85f;
+            }
+            Color result = Color.HSVToRGB(h, s, v);
+            result.a = color.a;
+            return result;
         }
 
         private void ApplyLayout(Settings settings)

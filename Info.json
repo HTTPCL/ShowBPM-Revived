@@ -2,7 +2,7 @@
   "Id": "ADOFAI.BpmDisplay",
   "DisplayName": "BPM 显示（方块 / 实际）",
   "Author": "HTTPCL",
-  "Version": "0.1.1",
+  "Version": "0.2.0",
   "ManagerVersion": "0.23.0",
   "AssemblyName": "BpmDisplay.dll",
   "EntryMethod": "BpmDisplay.Main.Load",
