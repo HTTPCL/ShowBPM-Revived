@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace BpmDisplay
+namespace ShowBPMRevived
 {
     /// <summary>
     /// 给 Text 网格顶点重新着色的 BaseMeshEffect：支持纯色、双色渐变（水平/垂直）。

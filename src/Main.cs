@@ -1,7 +1,7 @@
 using UnityModManagerNet;
 using UnityEngine;
 
-namespace BpmDisplay
+namespace ShowBPMRevived
 {
     public static class Main
     {
@@ -27,7 +27,7 @@ namespace BpmDisplay
             {
                 if (Hud == null)
                 {
-                    var go = new GameObject("BpmDisplayHud");
+                    var go = new GameObject("ShowBPMRevivedHud");
                     Object.DontDestroyOnLoad(go);
                     Hud = go.AddComponent<BpmHud>();
                 }

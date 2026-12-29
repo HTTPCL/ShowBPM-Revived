@@ -3,8 +3,8 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
     <LangVersion>latest</LangVersion>
-    <AssemblyName>BpmDisplay</AssemblyName>
-    <RootNamespace>BpmDisplay</RootNamespace>
+    <AssemblyName>ShowBPMRevived</AssemblyName>
+    <RootNamespace>ShowBPMRevived</RootNamespace>
     <Version>0.2.0</Version>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>

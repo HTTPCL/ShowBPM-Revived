@@ -4,7 +4,7 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace BpmDisplay
+namespace ShowBPMRevived
 {
     /// <summary>
     /// 屏幕上的 BPM 文本 HUD。由 Main.OnToggle 创建并挂到常驻 GameObject 上。

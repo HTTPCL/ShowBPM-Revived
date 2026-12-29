@@ -3,7 +3,7 @@ using System.Globalization;
 using UnityModManagerNet;
 using UnityEngine;
 
-namespace BpmDisplay
+namespace ShowBPMRevived
 {
     /// <summary>文字在锚点处的水平对齐方式。</summary>
     public enum TextAlignMode
@@ -96,8 +96,8 @@ namespace BpmDisplay
 
         private void DrawPositionControls(Settings self)
         {
-            DrawSliderWithInput("水平位置 X（0=最左，1=最右）", ref self.PosX, ref self._posXInput, ref self._posXEditing, "BpmDisplay_PosX", 0f, 1f);
-            DrawSliderWithInput("垂直位置 Y（0=最上，1=最下）", ref self.PosY, ref self._posYInput, ref self._posYEditing, "BpmDisplay_PosY", 0f, 1f);
+            DrawSliderWithInput("水平位置 X（0=最左，1=最右）", ref self.PosX, ref self._posXInput, ref self._posXEditing, "ShowBPMRevived_PosX", 0f, 1f);
+            DrawSliderWithInput("垂直位置 Y（0=最上，1=最下）", ref self.PosY, ref self._posYInput, ref self._posYEditing, "ShowBPMRevived_PosY", 0f, 1f);
         }
 
         private static void DrawSliderWithInput(string label, ref float value, ref string input, ref bool editing, string controlName, float min, float max)

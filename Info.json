@@ -1,11 +1,11 @@
 {
-  "Id": "ADOFAI.BpmDisplay",
+  "Id": "ShowBPMRevived",
   "DisplayName": "ShowBPM Revived",
   "Author": "NoBrain0917, HTTPCL",
   "Version": "0.2.0",
   "ManagerVersion": "0.23.0",
-  "AssemblyName": "BpmDisplay.dll",
-  "EntryMethod": "BpmDisplay.Main.Load",
+  "AssemblyName": "ShowBPMRevived.dll",
+  "EntryMethod": "ShowBPMRevived.Main.Load",
   "GameVersion": "0.1.0",
   "HomePage": ""
 }
