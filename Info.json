@@ -7,5 +7,5 @@
   "AssemblyName": "ShowBPMRevived.dll",
   "EntryMethod": "ShowBPMRevived.Main.Load",
   "GameVersion": "0.1.0",
-  "HomePage": ""
+  "HomePage": "https://github.com/HTTPCL/ShowBPM-Revived"
 }

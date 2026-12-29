@@ -17,7 +17,7 @@
 
   <!-- 游戏安装目录（本机 Steam 库路径） -->
   <PropertyGroup>
-    <GameDir>E:\SteamLibrary\steamapps\common\A Dance of Fire and Ice</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">E:\SteamLibrary\steamapps\common\A Dance of Fire and Ice</GameDir>
     <ManagedDir>$(GameDir)\A Dance of Fire and Ice_Data\Managed</ManagedDir>
   </PropertyGroup>
 
